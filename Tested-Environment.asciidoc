@@ -1,0 +1,103 @@
+:table-caption!:
+
+= Tested Environment
+
+== 5.1.1.RELEASE (2018-03-16)
+
+OS::
+CentOS 7.3 64bit
+
+[cols="33,33,33", options="header"]
+.Tested under the following combinations:
+|===
+|Application Server
+|RDBMS
+|JDK
+
+|Tomcat 8.5.20
+|PostgreSQL Server 9.6.5
+|OpenJDK 1.8.0_151
+
+|Tomcat 8.5.20
+|Oracle 12.1.0.2.0
+|OpenJDK 1.8.0_151
+
+|Tomcat 8.5.20
+|Oracle 12.1.0.2.0
+|OracleJDK 1.8.0_151
+
+|===
+
+== 5.0.4.RELEASE (2018-03-16)
+
+OS::
+CentOS 7.3 64bit
+
+[cols="33,33,33", options="header"]
+.Tested under the following combinations:
+|===
+|Application Server
+|RDBMS
+|JDK
+
+|Tomcat 8.5.20
+|PostgreSQL Server 9.6.5
+|OpenJDK 1.8.0_151
+
+|Tomcat 8.5.20
+|Oracle 12.1.0.2.0
+|OpenJDK 1.8.0_151
+
+|Tomcat 8.5.20
+|Oracle 12.1.0.2.0
+|OracleJDK 1.8.0_151
+
+|===
+
+== 5.0.1.RELEASE (2017-09-27)
+
+OS::
+CentOS 7.2 64bit
+
+[cols="33,33,33", options="header"]
+.Tested under the following combinations:
+|===
+|Application Server
+|RDBMS
+|JDK
+
+|Tomcat 8.0.39
+|PostgreSQL Server 9.6.1
+|OpenJDK 1.8.0_111
+
+|Tomcat 8.0.39
+|Oracle 12.1.0.2.0
+|OpenJDK 1.8.0_111
+
+|Tomcat 8.0.39
+|Oracle 12.1.0.2.0
+|OracleJDK 1.8.0_111
+
+|===
+
+
+== 5.0.0.RELEASE (2017-03-17)
+
+OS::
+CentOS 7.2 64bit
+
+[cols="33,33,33", options="header"]
+.Tested under the following combinations:
+|===
+|Application Server
+|RDBMS
+|JDK
+
+|Tomcat 8.0.39
+|PostgreSQL Server 9.6.1
+|OpenJDK 1.8.0_111
+
+|Tomcat 8.0.39
+|PostgreSQL Server 9.6.1
+|OracleJDK 1.8.0_111
+|===
