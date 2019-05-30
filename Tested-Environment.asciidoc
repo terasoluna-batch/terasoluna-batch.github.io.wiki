@@ -2,6 +2,51 @@
 
 = Tested Environment
 
+== 5.2.1.RELEASE (2019-05-31)
+
+OS::
+CentOS 7.4 64bit
+
+[cols="25,25,25,25", options="header"]
+.Tested under the following combinations:
+|===
+|Application Server
+|RDBMS
+|JDBC Driver
+|JDK
+
+|Tomcat 9.0.10
+|PostgreSQL Server 10.2
+|postgresql(42.2.5)
+|OpenJDK 1.8.0_161
+
+|Tomcat 9.0.10
+|Oracle 12.2.0.1.0
+|ojdbc8(18.3.0.0)
+|OpenJDK 1.8.0_161
+
+|Tomcat 9.0.10
+|Oracle 18.3
+|ojdbc8(18.3.0.0)
+|OracleJDK 1.8.0_172
+
+|Tomcat 9.0.10
+|PostgreSQL Server 10.2
+|postgresql(42.2.5)
+|OpenJDK 11.0.2
+
+|Tomcat 9.0.10
+|Oracle 12.2.0.1.0
+|ojdbc8(18.3.0.0)
+|OpenJDK 11.0.2
+
+|Tomcat 9.0.10
+|Oracle 18.3
+|ojdbc8(18.3.0.0)
+|OracleJDK 11.0.2
+
+|===
+
 == 5.1.1.RELEASE (2018-03-16)
 
 OS::
