@@ -2,6 +2,36 @@
 
 = Tested Environment
 
+== 5.3.0.RELEASE (2020-06-30)
+
+We set up these environments on containers by Docker.
+
+Host OS::
+Red Hat Enterprise Linux 7.7 64bit
+
+Container OS::
+Red Hat Enterprise Linux 7.6 64bit
+
+[cols="25,25,25,25", options="header"]
+.Tested under the following combinations:
+|===
+|Application Server
+|RDBMS
+|JDBC Driver
+|JDK
+
+|Tomcat 9.0.30
+|PostgreSQL Server 11.5
+|postgresql(42.2.9)
+|Red Hat OpenJDK 1.8.0_232
+
+|Tomcat 9.0.30
+|PostgreSQL Server 11.5
+|postgresql(42.2.9)
+|Red Hat OpenJDK 11.0.5
+
+|===
+
 == 5.2.1.RELEASE (2019-05-31)
 
 OS::
