@@ -26,9 +26,19 @@ Red Hat Enterprise Linux 7.6 64bit
 |Red Hat OpenJDK 1.8.0_232
 
 |Tomcat 9.0.30
+|Oracle 19.3
+|ojdbc8(19.3.0.0)
+|OracleJDK 1.8.0_231
+
+|Tomcat 9.0.30
 |PostgreSQL Server 11.5
 |postgresql(42.2.9)
 |Red Hat OpenJDK 11.0.5
+
+|Tomcat 9.0.30
+|Oracle 19.3
+|ojdbc10(19.3.0.0)
+|OracleJDK 11.0.5
 
 |===
 
