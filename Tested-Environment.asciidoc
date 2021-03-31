@@ -2,6 +2,86 @@
 
 = Tested Environment
 
+== 5.4.0.RELEASE (2021-03-31)
+
+We set up these environments on containers by Docker.
+
+Host OS::
+Red Hat Enterprise Linux Server release 7.8 64bit
+
+Container OS::
+Red Hat Universal Base Image(UBI) 8.2
+
+[cols="25,25,25,25", options="header"]
+.Tested under the following combinations:
+|===
+|Application Server
+|RDBMS
+|JDBC Driver
+|JDK
+
+|Tomcat 9.0.41
+|PostgreSQL Server 12.4
+|postgresql(42.2.18)
+|Red Hat OpenJDK 1.8.0_272
+
+|Tomcat 9.0.41
+|Oracle 19.3
+|ojdbc8(19.8.0.0)
+|OracleJDK 1.8.0_271
+
+|Tomcat 9.0.41
+|PostgreSQL Server 12.4
+|postgresql(42.2.18)
+|Red Hat OpenJDK 11.0.9
+
+|Tomcat 9.0.41
+|Oracle 19.3
+|ojdbc10(19.8.0.0)
+|OracleJDK 11.0.9
+
+|===
+
+== 5.3.1.RELEASE (2021-03-31)
+
+We set up these environments on containers by Docker.
+
+Host OS::
+Red Hat Enterprise Linux Server release 7.8 64bit
+
+Container OS::
+Red Hat Universal Base Image(UBI) 8.2
+
+[cols="25,25,25,25", options="header"]
+.Tested under the following combinations:
+|===
+|Application Server
+|RDBMS
+|JDBC Driver
+|JDK
+
+|Tomcat 9.0.41
+|PostgreSQL Server 11.9
+|postgresql(42.2.18)
+|Red Hat OpenJDK 1.8.0.272
+
+|Tomcat 9.0.41
+|Oracle 19.3
+|ojdbc8(19.8.0.0)
+|OracleJDK 1.8.0_271
+
+|Tomcat 9.0.41
+|PostgreSQL Server 11.9
+|postgresql(42.2.18)
+|Red Hat OpenJDK 11.0.9
+
+|Tomcat 9.0.41
+|Oracle 19.3
+|ojdbc10(19.8.0.0)
+|OracleJDK 11.0.9
+
+|===
+
 == 5.3.0.RELEASE (2020-06-30)
 
 We set up these environments on containers by Docker.
