@@ -2,6 +2,46 @@
 
 = Tested Environment
 
+== 5.4.1.RELEASE (2022-03-31)
+
+We set up these environments on containers by Docker.
+
+Host OS::
+Red Hat Enterprise Linux Server release 7.8 64bit
+
+Container OS::
+Red Hat Universal Base Image(UBI) 8.3
+
+[cols="25,25,25,25", options="header"]
+.Tested under the following combinations:
+|===
+|Application Server
+|RDBMS
+|JDBC Driver
+|JDK
+
+|Tomcat 9.0.55
+|PostgreSQL Server 13.5
+|postgresql(42.3.1)
+|Red Hat OpenJDK 1.8.0_312
+
+|Tomcat 9.0.55
+|Oracle 19.3
+|ojdbc8(21.3.0.0)
+|OracleJDK 1.8.0_311
+
+|Tomcat 9.0.55
+|PostgreSQL Server 13.5
+|postgresql(42.3.1)
+|Red Hat OpenJDK 11.0.13
+
+|Tomcat 9.0.55
+|Oracle 19.3
+|ojdbc10(19.12.0.0)
+|OracleJDK 11.0.13
+
+|===
+
 == 5.4.0.RELEASE (2021-03-31)
 
 We set up these environments on containers by Docker.
