@@ -6,8 +6,11 @@
 
 We set up these environments on containers by Docker.
 
+Host OS::
+Red Hat Enterprise Linux Server release 9.2 64bit
+
 Container OS::
-Red Hat Universal Base Image(UBI) 9.3
+Red Hat Universal Base Image(UBI) 9.2
 
 [cols="25,25,25,25", options="header"]
 .Tested under the following combinations:
@@ -44,8 +47,11 @@ Red Hat Universal Base Image(UBI) 9.3
 
 We set up these environments on containers by Docker.
 
+Host OS::
+Red Hat Enterprise Linux Server release 9.2 64bit
+
 Container OS::
-Red Hat Universal Base Image(UBI) 9.3
+Red Hat Universal Base Image(UBI) 9.2
 
 [cols="25,25,25,25", options="header"]
 .Tested under the following combinations:
