@@ -2,6 +2,84 @@
 
 = Tested Environment
 
+== 5.8.0.RELEASE (2026-03-31)
+
+We set up these environments on containers by Docker.
+
+Host OS::
+Red Hat Enterprise Linux Server release 9.6 64bit
+
+Container OS::
+Red Hat Universal Base Image(UBI) 9.6
+
+[cols="25,25,25,25", options="header"]
+.Tested under the following combinations:
+|===
+|Application Server
+|RDBMS
+|JDBC Driver
+|JDK
+
+|Tomcat 11.0.15
+|PostgreSQL Server 18.1
+|postgresql(42.7.9)
+|Red Hat OpenJDK 21.0.9
+
+|Tomcat 11.0.15
+|Oracle 23.26.0.0.0
+|ojdbc17(23.26.0.0.0.10)
+|Red Hat OpenJDK 21.0.9
+
+|Tomcat 11.0.15
+|PostgreSQL Server 18.1
+|postgresql(42.7.9)
+|Red Hat OpenJDK 17.0.17
+
+|Tomcat 11.0.15
+|Oracle 23.26.0.0.0
+|ojdbc17(23.26.0.0.0.10)
+|Red Hat OpenJDK 17.0.17
+|===
+
+== 5.7.1.RELEASE (2026-03-31)
+
+We set up these environments on containers by Docker.
+
+Host OS::
+Red Hat Enterprise Linux Server release 9.6 64bit
+
+Container OS::
+Red Hat Universal Base Image(UBI) 9.6
+
+[cols="25,25,25,25", options="header"]
+.Tested under the following combinations:
+|===
+|Application Server
+|RDBMS
+|JDBC Driver
+|JDK
+
+|Tomcat 10.1.50
+|PostgreSQL Server 18.1
+|postgresql(42.7.9)
+|Red Hat OpenJDK 21.0.9
+
+|Tomcat 10.1.50
+|Oracle 23.26.0.0.0
+|ojdbc17(23.26.0.0.0.10)
+|Red Hat OpenJDK 21.0.9
+
+|Tomcat 10.1.50
+|PostgreSQL Server 18.1
+|postgresql(42.7.9)
+|Red Hat OpenJDK 17.0.17
+
+|Tomcat 10.1.50
+|Oracle 23.26.0.0.0
+|ojdbc17(23.26.0.0.0.10)
+|Red Hat OpenJDK 17.0.17
+|===
+
 == 5.7.0.RELEASE (2025-03-31)
 
 We set up these environments on containers by Docker.
