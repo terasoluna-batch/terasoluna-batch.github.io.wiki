@@ -41,6 +41,123 @@ Red Hat Universal Base Image(UBI) 9.6
 |Red Hat OpenJDK 17.0.17
 |===
 
+=== JDK 25 verification environment (added 2026-12)
+
+Verification was performed with JDK 25. The verification environment was as follows:
+
+Host OS::
+Red Hat Enterprise Linux Server release 10.2 64bit
+
+Container OS::
+Red Hat Universal Base Image (UBI) 10.2
+
+Maven::
+3.9.16
+
+[cols="25,25,25,25", options="header"]
+.Tested under the following combinations:
+|===
+|Application Server
+|RDBMS
+|JDBC Driver
+|JDK
+
+|Tomcat 11.0.15
+|PostgreSQL Server 18.1
+|postgresql(42.7.9)
+|Red Hat OpenJDK 25.0.4
+
+|Tomcat 11.0.15
+|Oracle 23.26.0.0.0
+|ojdbc17(23.26.0.0.0.10)
+|Red Hat OpenJDK 25.0.4
+|===
+
+[[configuration-when-using-jdk-25]]
+=== Configuration when using JDK 25
+
+==== Maven version
+
+Maven 3.9.16 or later is recommended when building with JDK 25. Earlier versions can still build successfully, but warnings may be displayed.
+
+With Maven 3.9.9, libraries bundled with Maven, such as Jansi and Guava, produce the following warnings related to JDK APIs:
+
+[source,text]
+----
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by org.fusesource.jansi.internal.JansiLoader in an unnamed module (file:/maven/apache-maven-3.9.9/lib/jansi-2.4.1.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+----
+
+[source,text]
+----
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.google.common.util.concurrent.AbstractFuture$UnsafeAtomicHelper
+WARNING: Please consider reporting this to the maintainers
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+----
+
+We confirmed that these warnings are not produced with Maven 3.9.16.
+
+==== Maven Compiler Plugin settings
+
+When building with JDK 25 while `source` is set to `17`, the following warning may be displayed:
+
+[source,text]
+----
+[WARNING] location of system modules is not set in conjunction with -source 17
+----
+
+In the blank project's `pom.xml`, profiles are defined for each JDK version to set the `java-version` property. Each profile is activated by its `activation` element according to the JDK used for the build.
+To follow this approach, use the example below to configure your project.
+
+[source,xml]
+.pom.xml
+----
+<build>
+    <pluginManagement>
+        <plugins>
+            <!-- omitted -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>${java-version}</source>
+                    <target>${java-version}</target>
+                    <!-- omitted -->
+                </configuration>
+            </plugin>
+            <!-- omitted -->
+        </plugins>
+    </pluginManagement>
+</build>
+
+<profiles>
+    <!-- omitted -->
+    <profile>
+        <id>jdk25</id>
+        <activation>
+            <jdk>25</jdk>
+        </activation>
+        <properties>
+            <java-version>25</java-version>
+        </properties>
+    </profile>
+    <!-- omitted -->
+</profiles>
+----
+
+When building with JDK 25, the `jdk25` profile is activated and `java-version` becomes `25`.
+Make sure that the JDK used for the build is JDK 25, and add the profile above to `pom.xml`.
+
+[NOTE]
+====
+If `source` and `target` of `maven-compiler-plugin` do not refer to the `java-version` property, set them to `25` directly.
+====
+
+The generated class files target Java 25 and cannot run on Java 17 or Java 21.
+
 == 5.7.1.RELEASE (2026-03-31)
 
 We set up these environments on containers by Docker.
@@ -79,6 +196,42 @@ Red Hat Universal Base Image(UBI) 9.6
 |ojdbc17(23.26.0.0.0.10)
 |Red Hat OpenJDK 17.0.17
 |===
+
+
+
+=== JDK 25 verification environment (added 2026-12)
+
+Verification was performed with JDK 25. The verification environment was as follows:
+
+Host OS::
+Red Hat Enterprise Linux Server release 10.2 64bit
+
+Container OS::
+Red Hat Universal Base Image (UBI) 10.2
+
+Maven::
+3.9.16
+
+[cols="25,25,25,25", options="header"]
+.Tested under the following combinations:
+|===
+|Application Server
+|RDBMS
+|JDBC Driver
+|JDK
+
+|Tomcat 11.0.15
+|PostgreSQL Server 18.1
+|postgresql(42.7.9)
+|Red Hat OpenJDK 25.0.4
+
+|Tomcat 11.0.15
+|Oracle 23.26.0.0.0
+|ojdbc17(23.26.0.0.0.10)
+|Red Hat OpenJDK 25.0.4
+|===
+
+JDK 25 usage notes are described in <<configuration-when-using-jdk-25>>.
 
 == 5.7.0.RELEASE (2025-03-31)
 
