@@ -4,20 +4,20 @@
 
 == 5.8.0.RELEASE (2026-03-31)
 
-We set up these environments on containers by Docker.
+Dockerを使用して、コンテナー上に以下の環境を構築しています。
 
-Host OS::
+ホストOS::
 Red Hat Enterprise Linux Server release 9.6 64bit
 
-Container OS::
+コンテナーOS::
 Red Hat Universal Base Image(UBI) 9.6
 
 [cols="25,25,25,25", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
-|JDBC Driver
+|JDBCドライバー
 |JDK
 
 |Tomcat 11.0.15
@@ -41,25 +41,25 @@ Red Hat Universal Base Image(UBI) 9.6
 |Red Hat OpenJDK 17.0.17
 |===
 
-=== JDK 25 verification environment (added 2026-12)
+=== JDK 25の動作検証環境(2026-12 追加)
 
-Verification was performed with JDK 25. The verification environment was as follows:
+JDK 25での動作検証を実施しました。検証環境は以下のとおりです。
 
-Host OS::
+ホストOS::
 Red Hat Enterprise Linux Server release 10.2 64bit
 
-Container OS::
+コンテナーOS::
 Red Hat Universal Base Image (UBI) 10.2
 
 Maven::
 3.9.16
 
 [cols="25,25,25,25", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
-|JDBC Driver
+|JDBCドライバー
 |JDK
 
 |Tomcat 11.0.15
@@ -74,13 +74,13 @@ Maven::
 |===
 
 [[configuration-when-using-jdk-25]]
-=== Configuration when using JDK 25
+=== JDK 25を使用する場合の設定
 
-==== Maven version
+==== Mavenのバージョン
 
-Maven 3.9.16 or later is recommended when building with JDK 25. Earlier versions can still build successfully, but warnings may be displayed.
+JDK 25でビルドする場合は、Maven 3.9.16以降を推奨します。それ以前のバージョンでもビルドは成功しますが、警告が表示される場合があります。
 
-With Maven 3.9.9, libraries bundled with Maven, such as Jansi and Guava, produce the following warnings related to JDK APIs:
+Maven 3.9.9では、Mavenに同梱されているJansiやGuavaなどのライブラリから、JDKのAPIに関する以下の警告が出力されます。
 
 [source,text]
 ----
@@ -98,19 +98,18 @@ WARNING: Please consider reporting this to the maintainers
 WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
 ----
 
-We confirmed that these warnings are not produced with Maven 3.9.16.
+Maven 3.9.16では、これらの警告が出力されないことを確認しています。
 
-==== Maven Compiler Plugin settings
+==== Maven Compiler Pluginの設定
 
-When building with JDK 25 while `source` is set to `17`, the following warning may be displayed:
+`source` が `17` に設定された状態でJDK 25でビルドすると、以下の警告が表示される場合があります。
 
 [source,text]
 ----
-[WARNING] location of system modules is not set in conjunction with -source 17
+[WARNING] システム・モジュールの場所が-source 17と一緒に設定されていません
 ----
 
-In the blank project's `pom.xml`, profiles are defined for each JDK version to set the `java-version` property. Each profile is activated by its `activation` element according to the JDK used for the build.
-To follow this approach, use the example below to configure your project.
+ブランクプロジェクトの `pom.xml` では、JDKのバージョンごとに `java-version` プロファイルが定義されています。各プロファイルは `activation` タグによって、ビルドに使用するJDKに応じて値が設定されるようにしています。この設定方針を踏襲する場合は以下の例を参考に設定してください。
 
 [source,xml]
 .pom.xml
@@ -148,32 +147,32 @@ To follow this approach, use the example below to configure your project.
 </profiles>
 ----
 
-When building with JDK 25, the `jdk25` profile is activated and `java-version` becomes `25`.
-Make sure that the JDK used for the build is JDK 25, and add the profile above to `pom.xml`.
+JDK 25でビルドすると `jdk25` プロファイルが有効になり、`java-version` が `25` に設定されます。
+ビルドに使用するJDKがJDK 25であることを確認し、`pom.xml` に上記のプロファイルを追加してください。
 
 [NOTE]
 ====
-If `source` and `target` of `maven-compiler-plugin` do not refer to the `java-version` property, set them to `25` directly.
+`maven-compiler-plugin` の `source` および `target` が `java-version` プロパティを参照していない場合は、直接 `25` を指定してください。
 ====
 
-The generated class files target Java 25 and cannot run on Java 17 or Java 21.
+生成されるクラスファイルはJava 25をターゲットとするため、Java 17やJava 21では実行できません。
 
 == 5.7.1.RELEASE (2026-03-31)
 
-We set up these environments on containers by Docker.
+Dockerを使用して、コンテナー上に以下の環境を構築しています。
 
-Host OS::
+ホストOS::
 Red Hat Enterprise Linux Server release 9.6 64bit
 
-Container OS::
+コンテナーOS::
 Red Hat Universal Base Image(UBI) 9.6
 
 [cols="25,25,25,25", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
-|JDBC Driver
+|JDBCドライバー
 |JDK
 
 |Tomcat 10.1.50
@@ -197,27 +196,25 @@ Red Hat Universal Base Image(UBI) 9.6
 |Red Hat OpenJDK 17.0.17
 |===
 
+=== JDK 25の動作検証環境(2026-12 追加)
 
+JDK 25での動作検証を実施しました。検証環境は以下のとおりです。
 
-=== JDK 25 verification environment (added 2026-12)
-
-Verification was performed with JDK 25. The verification environment was as follows:
-
-Host OS::
+ホストOS::
 Red Hat Enterprise Linux Server release 10.2 64bit
 
-Container OS::
+コンテナーOS::
 Red Hat Universal Base Image (UBI) 10.2
 
 Maven::
 3.9.16
 
 [cols="25,25,25,25", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
-|JDBC Driver
+|JDBCドライバー
 |JDK
 
 |Tomcat 11.0.15
@@ -231,24 +228,24 @@ Maven::
 |Red Hat OpenJDK 25.0.4
 |===
 
-JDK 25 usage notes are described in <<configuration-when-using-jdk-25>>.
+JDK 25の使用上の注意事項については、<<configuration-when-using-jdk-25>>を参照してください。
 
 == 5.7.0.RELEASE (2025-03-31)
 
-We set up these environments on containers by Docker.
+Dockerを使用して、コンテナー上に以下の環境を構築しています。
 
-Host OS::
+ホストOS::
 Red Hat Enterprise Linux Server release 9.5 64bit
 
-Container OS::
+コンテナーOS::
 Red Hat Universal Base Image(UBI) 9.5
 
 [cols="25,25,25,25", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
-|JDBC Driver
+|JDBCドライバー
 |JDK
 
 |Tomcat 10.1.33
@@ -274,20 +271,20 @@ Red Hat Universal Base Image(UBI) 9.5
 
 == 5.4.4.RELEASE (2025-03-31)
 
-We set up these environments on containers by Docker.
+Dockerを使用して、コンテナー上に以下の環境を構築しています。
 
-Host OS::
+ホストOS::
 Red Hat Enterprise Linux Server release 9.5 64bit
 
-Container OS::
+コンテナーOS::
 Red Hat Universal Base Image(UBI) 9.5
 
 [cols="25,25,25,25", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
-|JDBC Driver
+|JDBCドライバー
 |JDK
 
 |Tomcat 9.0.97
@@ -333,20 +330,20 @@ Red Hat Universal Base Image(UBI) 9.5
 
 == 5.6.0.RELEASE (2024-03-29)
 
-We set up these environments on containers by Docker.
+Dockerを使用して、コンテナー上に以下の環境を構築しています。
 
-Host OS::
+ホストOS::
 Red Hat Enterprise Linux Server release 9.2 64bit
 
-Container OS::
+コンテナーOS::
 Red Hat Universal Base Image(UBI) 9.2
 
 [cols="25,25,25,25", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
-|JDBC Driver
+|JDBCドライバー
 |JDK
 
 |Tomcat 10.1.15
@@ -374,20 +371,20 @@ Red Hat Universal Base Image(UBI) 9.2
 
 == 5.4.3.RELEASE (2024-03-29)
 
-We set up these environments on containers by Docker.
+Dockerを使用して、コンテナー上に以下の環境を構築しています。
 
-Host OS::
+ホストOS::
 Red Hat Enterprise Linux Server release 9.2 64bit
 
-Container OS::
+コンテナーOS::
 Red Hat Universal Base Image(UBI) 9.2
 
 [cols="25,25,25,25", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
-|JDBC Driver
+|JDBCドライバー
 |JDK
 
 |Tomcat 9.0.82
@@ -433,24 +430,24 @@ Red Hat Universal Base Image(UBI) 9.2
 
 == 5.5.0.RELEASE (2023-03-31)
 
-We set up these environments on containers by Docker.
+Dockerを使用して、コンテナー上に以下の環境を構築しています。
 
-Host OS::
+ホストOS::
 Red Hat Enterprise Linux Server release 7.8 64bit
 
-Container OS::
+コンテナーOS::
 Red Hat Universal Base Image(UBI) 8.6
 
 [cols="25,25,25,25", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
-|JDBC Driver
+|JDBCドライバー
 |JDK
 
 |Tomcat 10.1.7
-|PostgreSQL Server 14.6 
+|PostgreSQL Server 14.6
 |postgresql(42.5.1)
 |Red Hat OpenJDK 17.0.5
 
@@ -464,20 +461,20 @@ Red Hat Universal Base Image(UBI) 8.6
 
 == 5.4.2.RELEASE (2023-03-31)
 
-We set up these environments on containers by Docker.
+Dockerを使用して、コンテナー上に以下の環境を構築しています。
 
-Host OS::
+ホストOS::
 Red Hat Enterprise Linux Server release 7.8 64bit
 
-Container OS::
+コンテナーOS::
 Red Hat Universal Base Image(UBI) 8.6
 
 [cols="25,25,25,25", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
-|JDBC Driver
+|JDBCドライバー
 |JDK
 
 |Tomcat 9.0.73
@@ -514,20 +511,20 @@ Red Hat Universal Base Image(UBI) 8.6
 
 == 5.4.1.RELEASE (2022-03-31)
 
-We set up these environments on containers by Docker.
+Dockerを使用して、コンテナー上に以下の環境を構築しています。
 
-Host OS::
+ホストOS::
 Red Hat Enterprise Linux Server release 7.8 64bit
 
-Container OS::
+コンテナーOS::
 Red Hat Universal Base Image(UBI) 8.3
 
 [cols="25,25,25,25", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
-|JDBC Driver
+|JDBCドライバー
 |JDK
 
 |Tomcat 9.0.55
@@ -554,20 +551,20 @@ Red Hat Universal Base Image(UBI) 8.3
 
 == 5.4.0.RELEASE (2021-03-31)
 
-We set up these environments on containers by Docker.
+Dockerを使用して、コンテナー上に以下の環境を構築しています。
 
-Host OS::
+ホストOS::
 Red Hat Enterprise Linux Server release 7.8 64bit
 
-Container OS::
+コンテナーOS::
 Red Hat Universal Base Image(UBI) 8.2
 
 [cols="25,25,25,25", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
-|JDBC Driver
+|JDBCドライバー
 |JDK
 
 |Tomcat 9.0.41
@@ -594,20 +591,20 @@ Red Hat Universal Base Image(UBI) 8.2
 
 == 5.3.1.RELEASE (2021-03-31)
 
-We set up these environments on containers by Docker.
+Dockerを使用して、コンテナー上に以下の環境を構築しています。
 
-Host OS::
+ホストOS::
 Red Hat Enterprise Linux Server release 7.8 64bit
 
-Container OS::
+コンテナーOS::
 Red Hat Universal Base Image(UBI) 8.2
 
 [cols="25,25,25,25", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
-|JDBC Driver
+|JDBCドライバー
 |JDK
 
 |Tomcat 9.0.41
@@ -634,20 +631,20 @@ Red Hat Universal Base Image(UBI) 8.2
 
 == 5.3.0.RELEASE (2020-06-30)
 
-We set up these environments on containers by Docker.
+Dockerを使用して、コンテナー上に以下の環境を構築しています。
 
-Host OS::
+ホストOS::
 Red Hat Enterprise Linux 7.7 64bit
 
-Container OS::
+コンテナーOS::
 Red Hat Enterprise Linux 7.6 64bit
 
 [cols="25,25,25,25", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
-|JDBC Driver
+|JDBCドライバー
 |JDK
 
 |Tomcat 9.0.30
@@ -678,11 +675,11 @@ OS::
 CentOS 7.4 64bit
 
 [cols="25,25,25,25", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
-|JDBC Driver
+|JDBCドライバー
 |JDK
 
 |Tomcat 9.0.10
@@ -723,9 +720,9 @@ OS::
 CentOS 7.3 64bit
 
 [cols="33,33,33", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
 |JDK
 
@@ -749,9 +746,9 @@ OS::
 CentOS 7.3 64bit
 
 [cols="33,33,33", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
 |JDK
 
@@ -775,9 +772,9 @@ OS::
 CentOS 7.2 64bit
 
 [cols="33,33,33", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
 |JDK
 
@@ -802,9 +799,9 @@ OS::
 CentOS 7.2 64bit
 
 [cols="33,33,33", options="header"]
-.Tested under the following combinations:
+.以下の組み合わせで動作検証を実施しています。
 |===
-|Application Server
+|アプリケーションサーバー
 |RDBMS
 |JDK
 
